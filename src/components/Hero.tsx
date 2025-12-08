@@ -121,6 +121,7 @@ export default function Hero() {
             <Button
               size="lg"
               className="bg-[#7058e3] hover:bg-[#5a47b8] text-[#ececec] font-bold text-base md:text-lg px-8 md:px-12 py-6 md:py-7 rounded-lg shadow-lg shadow-purple-500/25 transition-all hover:shadow-xl hover:shadow-purple-500/40"
+              onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
             >
               GET A CUSTOM SOLUTION
             </Button>

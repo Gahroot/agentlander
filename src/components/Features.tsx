@@ -124,6 +124,7 @@ export default function Features() {
           <Button
             size="lg"
             className="bg-[#7058e3] hover:bg-[#5a47b8] text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+            onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
           >
             GET A CUSTOM SOLUTION
           </Button>

@@ -73,6 +73,7 @@ export default function FAQ() {
           <Button
             size="lg"
             className="bg-[#7058e3] hover:bg-[#5a47b8] text-white font-bold px-8 py-6 text-lg rounded-lg"
+            onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
           >
             GET A CUSTOM SOLUTION
           </Button>

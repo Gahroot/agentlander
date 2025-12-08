@@ -75,10 +75,11 @@ export default function Booking() {
         body: JSON.stringify(data),
       });
 
+      const result = await response.json();
       if (response.ok) {
         setShowCalendar(true);
       } else {
-        console.error("Failed to submit form");
+        console.error("Failed to submit form:", result);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -88,7 +89,7 @@ export default function Booking() {
   };
 
   return (
-    <section className="py-16 bg-[#121212]">
+    <section id="booking" className="py-16 bg-[#121212]">
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Testimonials */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -130,7 +131,7 @@ export default function Booking() {
               PRESTYJ Discovery Call
             </h2>
             <p className="text-lg text-[#b0b0b0]">
-              Let's discuss your specific workflows and see if custom AI is the right fit. Book a call below - no pressure, no sales pitch.
+              Let&apos;s discuss your specific workflows and see if custom AI is the right fit. Book a call below - no pressure, no sales pitch.
             </p>
           </div>
 
@@ -221,22 +222,13 @@ export default function Booking() {
           ) : (
             <div className="mt-8">
               <Cal
-                calLink="https://cal.com/nolan-grout-nolan-grout-real-estate-y2trgn/30min"
+                calLink="nolan-grout-nolan-grout-real-estate-y2trgn/30min"
                 style={{ width: "100%", height: "100%", overflow: "scroll" }}
               />
             </div>
           )}
         </div>
 
-        {/* Cal.com embed placeholder - always visible */}
-        {showCalendar && (
-          <div className="mt-12 max-w-4xl mx-auto min-h-[600px]">
-            <Cal
-              calLink="https://cal.com/nolan-grout-nolan-grout-real-estate-y2trgn/30min"
-              style={{ width: "100%", height: "600px", overflow: "scroll" }}
-            />
-          </div>
-        )}
       </div>
     </section>
   );
