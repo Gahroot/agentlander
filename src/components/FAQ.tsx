@@ -1,9 +1,19 @@
 "use client";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { useState } from "react"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
+import { ChevronDown } from "lucide-react"
 
 export default function FAQ() {
+  const [openItems, setOpenItems] = useState<string[]>([])
+
+  const toggleItem = (id: string) => {
+    setOpenItems(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    )
+  }
+
   const faqs = [
     {
       id: "item-1",
@@ -40,7 +50,7 @@ export default function FAQ() {
           Common Questions
         </motion.h2>
 
-        <Accordion type="single" collapsible className="w-full space-y-4">
+        <div className="w-full space-y-4">
           {faqs.map((faq, index) => (
             <motion.div
               key={faq.id}
@@ -49,19 +59,23 @@ export default function FAQ() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <AccordionItem value={faq.id} className="border-none">
-                <AccordionTrigger className="bg-[#7058e3] text-white px-6 py-4 rounded-lg hover:bg-[#5a47b8] transition-colors [&[data-state=open]]:rounded-b-none">
-                  <span className="text-left font-semibold">{faq.question}</span>
-                </AccordionTrigger>
-                <AccordionContent className="bg-[#1e1e1e] px-6 py-4 rounded-b-lg border border-t-0 border-[#2a2a2a]">
-                  <p className="whitespace-pre-line text-[#b0b0b0] leading-relaxed">
+              <Collapsible
+                open={openItems.includes(faq.id)}
+                onOpenChange={() => toggleItem(faq.id)}
+              >
+                <CollapsibleTrigger className="flex w-full items-center justify-between bg-[#1e1e1e] text-[#ececec] px-6 py-5 rounded-lg hover:bg-[#252525] transition-colors border border-[#2a2a2a] data-[state=open]:rounded-b-none data-[state=open]:border-b-0">
+                  <span className="text-left font-semibold text-lg">{faq.question}</span>
+                  <ChevronDown className={`h-5 w-5 text-[#888] transition-transform duration-200 ${openItems.includes(faq.id) ? 'rotate-180' : ''}`} />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="bg-[#1a1a1a] px-6 py-5 rounded-b-lg border border-t-0 border-[#2a2a2a]">
+                  <p className="whitespace-pre-line text-[#a0a0a0] leading-relaxed">
                     {faq.answer}
                   </p>
-                </AccordionContent>
-              </AccordionItem>
+                </CollapsibleContent>
+              </Collapsible>
             </motion.div>
           ))}
-        </Accordion>
+        </div>
 
         <motion.div
           className="mt-12 text-center"
