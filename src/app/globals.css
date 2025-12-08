@@ -1,26 +1,139 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* PRESTYJ Brand Theme - Dark Mode by Default */
+:root {
+  --radius: 0.625rem;
+
+  /* PRESTYJ Brand Colors */
+  --prestyj-primary: #7058e3;
+  --prestyj-primary-hover: #5a47b8;
+  --prestyj-success: #5ee5b3;
+  --prestyj-warning: #f28d4d;
+  --prestyj-error: #f24d4d;
+  --prestyj-background: #121212;
+  --prestyj-surface: #1e1e1e;
+  --prestyj-text-primary: #ececec;
+  --prestyj-text-secondary: #b0b0b0;
+  --prestyj-border: #2a2a2a;
+
+  /* ShadCN Theme Variables - Dark Mode */
+  --background: #121212;
+  --foreground: #ececec;
+  --card: #1e1e1e;
+  --card-foreground: #ececec;
+  --popover: #1e1e1e;
+  --popover-foreground: #ececec;
+  --primary: #7058e3;
+  --primary-foreground: #ffffff;
+  --secondary: #1e1e1e;
+  --secondary-foreground: #ececec;
+  --muted: #2a2a2a;
+  --muted-foreground: #b0b0b0;
+  --accent: #7058e3;
+  --accent-foreground: #ffffff;
+  --destructive: #f24d4d;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #7058e3;
+  --chart-1: #7058e3;
+  --chart-2: #5ee5b3;
+  --chart-3: #f28d4d;
+  --chart-4: #f24d4d;
+  --chart-5: #b0b0b0;
+  --sidebar: #1e1e1e;
+  --sidebar-foreground: #ececec;
+  --sidebar-primary: #7058e3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #ececec;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #7058e3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Phone Input Styles */
+.PhoneInput {
+  @apply flex items-center gap-2;
+}
+
+.PhoneInputCountry {
+  @apply flex items-center gap-1 px-3 py-2 border border-input rounded-md bg-background;
+}
+
+.PhoneInputCountrySelect {
+  @apply absolute opacity-0 w-full h-full cursor-pointer;
+}
+
+.PhoneInputCountryIcon {
+  @apply w-6 h-4;
+}
+
+.PhoneInputCountrySelectArrow {
+  @apply ml-1 text-muted-foreground;
+}
+
+.PhoneInputInput {
+  @apply flex-1 px-3 py-2 border border-input rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: rgba(112, 88, 227, 0.3);
+  color: #ececec;
 }
