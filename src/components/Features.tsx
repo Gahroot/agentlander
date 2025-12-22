@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function Features() {
   return (
@@ -30,9 +31,9 @@ export default function Features() {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-[#ececec]">
-            What you get with{" "}
+            What you get with your{" "}
             <span className="underline decoration-2 underline-offset-4">
-              custom development
+              AI Agent
             </span>
             :
           </h2>
@@ -50,17 +51,19 @@ export default function Features() {
           >
             <Card className="bg-[#121212]/50 border-[#7058e3]/20 backdrop-blur-sm transition-all h-full">
               <CardContent className="pt-6">
-                <div className="mb-6">
-                  {/* Placeholder Image */}
-                  <div className="w-full h-48 bg-gradient-to-br from-[#7058e3]/20 to-[#5ee5b3]/20 rounded-lg flex items-center justify-center border border-[#7058e3]/20">
-                    <span className="text-white/40 text-sm">Image</span>
-                  </div>
+                <div className="mb-6 relative w-full h-48">
+                  <Image
+                    src="/Card1.png"
+                    alt="24/7 Instant Response"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#ececec]">
-                  #1: Workflow-First Design
+                  #1: 24/7 Instant Response
                 </h3>
                 <p className="text-[#b0b0b0] text-base leading-relaxed">
-                  We adapt to YOUR processes - not the other way around. Your team keeps working how they work best. We build AI that fits into existing workflows seamlessly.
+                  Never miss a lead again. Your AI agent responds to inquiries instantly, any time of day or night. No more waiting hours for callbacks - engage prospects at their peak interest.
                 </p>
               </CardContent>
             </Card>
@@ -76,17 +79,19 @@ export default function Features() {
           >
             <Card className="bg-[#121212]/50 border-[#7058e3]/20 backdrop-blur-sm transition-all h-full">
               <CardContent className="pt-6">
-                <div className="mb-6">
-                  {/* Placeholder Image */}
-                  <div className="w-full h-48 bg-gradient-to-br from-[#7058e3]/20 to-[#f28d4d]/20 rounded-lg flex items-center justify-center border border-[#7058e3]/20">
-                    <span className="text-white/40 text-sm">Image</span>
-                  </div>
+                <div className="mb-6 relative w-full h-48">
+                  <Image
+                    src="/card3.png"
+                    alt="Smart Lead Qualification"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#ececec]">
-                  #2: Full Data & Code Ownership
+                  #2: Smart Lead Qualification
                 </h3>
                 <p className="text-[#b0b0b0] text-base leading-relaxed">
-                  No vendor lock-in. Ever. You own the code, the models, and the infrastructure. Your proprietary data stays yours, creating competitive advantage that compounds over time.
+                  Your AI agent asks the right questions to qualify leads before they hit your calendar. Filter out tire-kickers and ensure your sales team only talks to serious, high-intent prospects.
                 </p>
               </CardContent>
             </Card>
@@ -102,17 +107,19 @@ export default function Features() {
           >
             <Card className="bg-[#121212]/50 border-[#7058e3]/20 backdrop-blur-sm transition-all h-full">
               <CardContent className="pt-6">
-                <div className="mb-6">
-                  {/* Placeholder Image */}
-                  <div className="w-full h-48 bg-gradient-to-br from-[#5ee5b3]/20 to-[#7058e3]/20 rounded-lg flex items-center justify-center border border-[#7058e3]/20">
-                    <span className="text-white/40 text-sm">Image</span>
-                  </div>
+                <div className="mb-6 relative w-full h-48">
+                  <Image
+                    src="/card2.png"
+                    alt="Seamless Appointment Booking"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#ececec]">
-                  #3: 8-16 Week Delivery
+                  #3: Seamless Appointment Booking
                 </h3>
                 <p className="text-[#b0b0b0] text-base leading-relaxed">
-                  From discovery to production in weeks, not years. Weekly demos, iterative training, and a fixed-price proposal before we write a single line of code.
+                  Qualified leads are automatically scheduled into your calendar with zero back-and-forth. Your AI agent handles timezone conversions, availability checks, and confirmations - you just show up to the meeting.
                 </p>
               </CardContent>
             </Card>
@@ -126,7 +133,7 @@ export default function Features() {
             className="bg-[#7058e3] hover:bg-[#5a47b8] text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
             onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
           >
-            GET A CUSTOM SOLUTION
+            Book Demo Call Now
           </Button>
         </div>
       </div>

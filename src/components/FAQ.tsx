@@ -17,23 +17,33 @@ export default function FAQ() {
   const faqs = [
     {
       id: "item-1",
-      question: "What does the development process look like?",
-      answer: "It's not a black box. You see everything.\nWeek 1-2: Discovery & scoping. We document requirements, design architecture, and give you a fixed-price proposal.\nWeeks 3-14: Development. Weekly demos so you see progress. Iterative model training. System integration.\nWeeks 15-16: Testing & deployment. UAT, team training, production launch.\nAfter that: Monthly performance reviews, model retraining as needed, priority support."
+      question: "How does the AI respond to leads?",
+      answer: "When a new lead comes in (web form, Facebook, Zillow, etc.), our AI instantly texts them within 60 seconds - even at 2am.\n\nThe AI has natural conversations via SMS, asks qualifying questions based on your criteria, and books qualified prospects directly into your calendar.\n\nIt works 24/7 and never misses a lead."
     },
     {
       id: "item-2",
-      question: "What do I actually own at the end?",
-      answer: "Everything.\nThe code. The models. The infrastructure. Full documentation.\nNo vendor lock-in. No recurring licensing fees for what we built.\nYour proprietary data stays yours - and the AI trained on it becomes your competitive advantage that compounds over time."
+      question: "What questions does the AI ask to qualify leads?",
+      answer: "We customize the qualification questions to your specific business needs during setup.\n\nCommon qualifying criteria:\n- Timeline (ready now, 3-6 months, just browsing)\n- Budget range\n- Specific needs/requirements\n- Contact preferences\n- Decision-maker status\n\nThe AI only books appointments with leads that meet YOUR qualification criteria - so you only talk to people ready to buy/sell."
     },
     {
       id: "item-3",
-      question: "Is this right for my situation?",
-      answer: "Custom development makes sense when:\n- You have specialized industry workflows that generic AI can't handle\n- You need to integrate with legacy systems without ripping them out\n- You have proprietary data that could become a competitive advantage\n- You have compliance requirements (HIPAA, on-premise, etc.)\nIf off-the-shelf AI is working fine for you, you probably don't need us.\nIf you've tried 3 tools and none of them fit - let's talk."
+      question: "Does this work with my existing CRM and calendar?",
+      answer: "Yes. The AI integrates with popular platforms:\n\n✓ CRMs: Follow Up Boss, KVCore, Salesforce, HubSpot, and most others\n✓ Calendars: Google Calendar, Outlook, Calendly\n✓ Lead Sources: Your website, Facebook Lead Ads, Zillow, Realtor.com, etc.\n\nAll conversations and data are automatically logged to your CRM in real-time."
     },
     {
       id: "item-4",
+      question: "How long does it take to set up?",
+      answer: "Initial setup: 1-2 weeks\n\nWeek 1: We configure your qualification questions, connect your CRM/calendar, and set up lead sources.\n\nWeek 2: Testing and training. You review sample conversations, we refine the AI's responses, and go live.\n\nOnce live, the AI starts responding to leads immediately, 24/7."
+    },
+    {
+      id: "item-5",
+      question: "What if the AI doesn't know how to answer something?",
+      answer: "The AI is trained on common questions in your industry, but if it encounters something unusual:\n\n1. It will politely acknowledge the question\n2. Let the lead know you'll personally follow up\n3. Immediately notify you via text/email\n4. Still attempt to book an appointment if the lead is qualified\n\nWe continuously improve the AI based on real conversations, so it gets smarter over time."
+    },
+    {
+      id: "item-6",
       question: "How much does this cost?",
-      answer: "Three tiers:\n\nFocused Automation: $25K-$50K\nSingle use case, 8-10 weeks.\n\nMulti-Workflow Solution: $50K-$150K (most common)\n2-3 connected workflows, 12-16 weeks.\n\nEnterprise Platform: $150K+\nDepartment-wide transformation, 16+ weeks.\n\nYou get a fixed-price proposal before we start. No surprises."
+      answer: "Setup: $2,500 one-time (CRM integration, AI training, 2-week implementation)\n\nMonthly: $497/month\n- Unlimited lead responses\n- 24/7 automated follow-up\n- CRM integration & syncing\n- Calendar booking management\n- Ongoing AI improvements\n\nNo long-term contracts. Cancel anytime."
     }
   ]
 
@@ -89,7 +99,7 @@ export default function FAQ() {
             className="bg-[#7058e3] hover:bg-[#5a47b8] text-white font-bold px-8 py-6 text-lg rounded-lg"
             onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
           >
-            GET A CUSTOM SOLUTION
+            Book Demo Call Now
           </Button>
         </motion.div>
       </div>

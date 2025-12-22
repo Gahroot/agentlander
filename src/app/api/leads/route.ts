@@ -13,7 +13,32 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const validatedData = leadSchema.parse(body)
 
-    // Try to save to database, but don't block user flow if it fails
+    // Send to CRM webhook (primary destination)
+    const crmApiKey = process.env.CRM_API_KEY
+    const crmWebhookUrl = process.env.CRM_WEBHOOK_URL
+
+    if (crmApiKey && crmWebhookUrl) {
+      try {
+        const webhookUrl = `${crmWebhookUrl}?api_key=${crmApiKey}`
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            phone: validatedData.phoneNumber,
+            firstName: validatedData.firstName,
+            lastName: validatedData.lastName,
+          }),
+        })
+        console.log('Lead sent to CRM webhook successfully')
+      } catch (webhookError) {
+        console.error('CRM webhook error (lead not sent):', webhookError)
+        // Continue anyway - don't block user flow
+      }
+    }
+
+    // Try to save to database as backup, but don't block user flow if it fails
     try {
       const lead = await prisma.lead.create({
         data: {

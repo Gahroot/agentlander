@@ -11,7 +11,6 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useState } from "react";
-import { Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 const formSchema = z.object({
@@ -21,27 +20,6 @@ const formSchema = z.object({
 });
 
 type FormData = z.infer<typeof formSchema>;
-
-const testimonials = [
-  {
-    name: "Commercial Real Estate Firm",
-    title: "Property Listing Review: 2 Hours → 15 Minutes",
-    text: "Match accuracy improved from 65% to 89%. $120K/year savings. ROI achieved within 4 months of deployment.",
-    rating: 5,
-  },
-  {
-    name: "Healthcare Provider Network",
-    title: "Pre-Authorization: 72 Hours → 4 Hours",
-    text: "70% of routine requests now auto-approved. Patient satisfaction up 31%. Processing time reduced by 94%.",
-    rating: 5,
-  },
-  {
-    name: "Legal Services Firm",
-    title: "Document Analysis Built for Our Exact Needs",
-    text: "Generic AI couldn't handle our firm-specific requirements. PRESTYJ built a custom solution that actually understands our workflows. Game changer.",
-    rating: 5,
-  },
-];
 
 export default function Booking() {
   const [phoneNumber, setPhoneNumber] = useState<string>("");
@@ -91,39 +69,6 @@ export default function Booking() {
   return (
     <section id="booking" className="py-16 bg-[#121212]">
       <div className="container mx-auto px-4 max-w-7xl">
-        {/* Testimonials */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card className="shadow-lg bg-[#1e1e1e] border-[#2a2a2a]">
-                <CardContent className="p-6">
-                  <div className="flex gap-1 mb-3">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-5 h-5 fill-[#5ee5b3] text-[#5ee5b3]"
-                      />
-                    ))}
-                  </div>
-                  {testimonial.title && (
-                    <h3 className="font-semibold text-lg mb-2 text-[#ececec]">
-                      {testimonial.title}
-                    </h3>
-                  )}
-                  <p className="text-[#b0b0b0] mb-4">{testimonial.text}</p>
-                  <p className="font-semibold text-[#ececec]">{testimonial.name}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Booking Form Section */}
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
@@ -131,7 +76,7 @@ export default function Booking() {
               PRESTYJ Discovery Call
             </h2>
             <p className="text-lg text-[#b0b0b0]">
-              Let&apos;s discuss your specific workflows and see if custom AI is the right fit. Book a call below - no pressure, no sales pitch.
+              Let&apos;s discuss your specific use case and see if an AI agent is the right fit. Book a call below - no pressure, no sales pitch.
             </p>
           </div>
 

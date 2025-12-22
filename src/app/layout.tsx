@@ -15,9 +15,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Custom AI Development | PRESTYJ - Bespoke AI Solutions",
+  title: "AI AGENTS | PRESTYJ",
   description: "Get custom AI solutions built for your exact workflows. No templates, no compromises. From legacy system integration to proprietary data advantages - in 8-16 weeks.",
   keywords: ["custom AI development", "bespoke AI solutions", "AI integration", "enterprise AI", "PRESTYJ", "workflow automation"],
+  icons: {
+    icon: '/floating-p.svg',
+  },
   openGraph: {
     title: "Custom AI Development | PRESTYJ",
     description: "Bespoke AI solutions tailored to your workflows, data, and industry requirements.",

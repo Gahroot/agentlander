@@ -29,7 +29,7 @@ export default function Hero() {
             variant="outline"
             className="border-white/20 bg-white/5 text-[#ececec] px-6 py-2 text-xs md:text-sm font-semibold tracking-wider backdrop-blur-sm"
           >
-            CUSTOM AI DEVELOPMENT | BY PRESTYJ
+            AI SALES AGENTS | BY PRESTYJ
           </Badge>
         </motion.div>
 
@@ -40,7 +40,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          IS OFF-THE-SHELF AI HOLDING YOUR BUSINESS BACK?
+          Watch This AI Respond to Your Leads in 60 Seconds (While You Sleep)
         </motion.h1>
 
         {/* Subheadline */}
@@ -50,23 +50,45 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          Get Custom AI Solutions Built for Your Exact Workflows - No Templates, No Compromises
+          Watch a 3-minute demo of the AI system that follows up with every lead automatically, qualifies them, and books them into your calendar.
         </motion.p>
+
+        {/* CTA Button */}
+        <motion.div
+          className="flex justify-center pt-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+          >
+            <Button
+              size="lg"
+              className="bg-[#7058e3] hover:bg-[#5a47b8] text-[#ececec] font-bold text-base md:text-lg px-8 md:px-12 py-6 md:py-7 rounded-lg shadow-lg shadow-purple-500/25 transition-all hover:shadow-xl hover:shadow-purple-500/40"
+              onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              Book Demo Call Now
+            </Button>
+          </motion.div>
+        </motion.div>
 
         {/* Video Container */}
         <motion.div
           className="relative w-full max-w-5xl mx-auto aspect-video rounded-lg overflow-hidden shadow-2xl"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
         >
           <iframe
-            src={`https://player.vimeo.com/video/VIDEO_ID_HERE?autoplay=1&muted=${
+            src={`https://www.youtube.com/embed/SldF-4z3PYQ?autoplay=1&mute=${
               isMuted ? "1" : "0"
-            }&loop=0&background=0`}
+            }&loop=0&rel=0`}
             className="absolute inset-0 w-full h-full"
             frameBorder="0"
-            allow="autoplay; fullscreen; picture-in-picture"
+            allow="autoplay; fullscreen; picture-in-picture; accelerometer; clipboard-write; encrypted-media; gyroscope"
             allowFullScreen
             title="Workshop Video"
           />
@@ -96,37 +118,18 @@ export default function Hero() {
           )}
         </motion.div>
 
-        {/* Description */}
-        <motion.p
-          className="text-center text-base md:text-lg text-[#b0b0b0] max-w-3xl mx-auto leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
-        >
-          We build bespoke AI systems tailored to your specific workflows, data, and industry requirements. From legacy system integration to proprietary data advantages - in 8-16 weeks.
-        </motion.p>
-
-        {/* CTA Button */}
-        <motion.div
-          className="flex justify-center pt-4"
+        {/* Benefits List */}
+        <motion.ul
+          className="grid grid-cols-1 md:grid-cols-2 gap-3 text-center text-base md:text-lg text-[#b0b0b0] max-w-3xl mx-auto leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.1 }}
         >
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
-            <Button
-              size="lg"
-              className="bg-[#7058e3] hover:bg-[#5a47b8] text-[#ececec] font-bold text-base md:text-lg px-8 md:px-12 py-6 md:py-7 rounded-lg shadow-lg shadow-purple-500/25 transition-all hover:shadow-xl hover:shadow-purple-500/40"
-              onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              GET A CUSTOM SOLUTION
-            </Button>
-          </motion.div>
-        </motion.div>
+          <li>✓ Never miss a lead again (responds 24/7)</li>
+          <li>✓ Every lead gets qualified and pre-screened</li>
+          <li>✓ Only talk to people ready to buy/sell</li>
+          <li>✓ Works with your existing CRM</li>
+        </motion.ul>
       </div>
     </section>
   );
